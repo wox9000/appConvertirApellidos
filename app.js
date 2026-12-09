@@ -182,3 +182,36 @@ function copiarTabla() {
     }
     window.getSelection().removeAllRanges();
 }
+
+// Copiar el texto de un resultado (una línea por renglón)
+function copiarResultado(id, boton) {
+    const texto = Array.from(document.getElementById(id).children)
+        .map(el => el.textContent).join('\n');
+    if (!texto) {
+        alert('Todavía no hay resultado para copiar.');
+        return;
+    }
+    const avisar = () => {
+        const original = boton.textContent;
+        boton.textContent = '✔ Copiado';
+        setTimeout(() => { boton.textContent = original; }, 1500);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(avisar, () => alert('No se pudo copiar.'));
+    } else {
+        const t = document.createElement('textarea');
+        t.value = texto;
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand('copy'); avisar(); } catch (err) { alert('Error al copiar: ' + err); }
+        document.body.removeChild(t);
+    }
+}
+
+// Pestañas: muestran una herramienta por vez (no cambian lo que hace cada una)
+document.querySelector('.tabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]');
+    if (!b) return;
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== 'panel-' + b.dataset.tab; });
+});
