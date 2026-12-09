@@ -1,134 +1,27 @@
-/* General */
-body {
-    font-family: 'Monaco', sans-serif;
-    margin: 0;
-    padding: 20px;
-    background-color: #f8f9fa;
-    text-align: center;
-}
+/* Estilos propios de Formateo de Nombres. La estética común está en escolar.css */
 
-.container {
-    max-width: 90%;
-    width: 600px;
-    margin: auto;
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
+.container{max-width:760px;margin:0 auto}
+.panel h2{margin-top:4px}
+.campo{margin-bottom:10px}
+.campo textarea{min-height:140px;resize:vertical}
+.acciones{margin:4px 0 0}
 
-h1, h2 {
-    font-family: 'Arial', sans-serif;
-    color: #333;
+/* Resultado */
+.res-cab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.res-cab h2{margin:4px 0}
+.result{margin-top:8px;font-size:15px;overflow-wrap:anywhere}
+.result:empty::before{content:"Todavía no hay resultado.";color:var(--mute)}
+.result .ok{padding:4px 0;border-bottom:1px solid var(--line)}
+.result .ok:last-child{border-bottom:0}
+.result .error{padding:6px 8px;margin:4px 0;border-radius:8px;background:var(--badbg);color:var(--red);font-weight:600}
 
-}
+/* Selector de género: una fila por alumno/a */
+#selectorGeneroContainer:not(:empty){margin:12px 0 4px;border-top:1px solid var(--line)}
+.selector-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.select-genero{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--ink);font-size:16px;min-height:44px;flex:none}
 
-/* Input y Botones */
-input, textarea {
-    width: 100%;
-    padding: 10px;
-    margin: 5px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-button {
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: none;
-    border-radius: 5px;
-    background: linear-gradient(135deg, #4CAF50, #2E7D32);
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-button:hover {
-    transform: scale(1.05);
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-}
-
-button:active {
-    transform: scale(0.98);
-}
-
-/* Estilos de la tabla */
-#tablaResultados {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-#tablaResultados th, #tablaResultados td {
-    border: 1px solid #ddd;
-    padding: 10px;
-    text-align: center;
-}
-
-#tablaResultados th {
-    background: linear-gradient(135deg, #4CAF50, #2E7D32);
-    color: white;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .container {
-        width: 95%;
-        padding: 15px;
-    }
-    button {
-        font-size: 14px;
-    }
-}
-/* Añade esto al final de styles.css */
-
-/* ========== Cajas de texto mejoradas ========== */
-input[type="text"], 
-textarea {
-    max-width: 500px;       /* Ancho máximo para desktop */
-    margin-left: auto;
-    margin-right: auto;
-    display: block;
-    transition: all 0.3s ease;
-}
-
-textarea {
-    height: 120px;          /* Altura más proporcionada */
-    min-height: 80px;       /* Altura mínima flexible */
-}
-
-/* Efecto de enfoque para mejor interacción */
-input[type="text"]:focus, 
-textarea:focus {
-    border-color: #4CAF50;
-    box-shadow: 0 0 8px rgba(76, 175, 80, 0.2);
-}
-
-/* ========== Media Queries para desktop ========== */
-@media (min-width: 768px) {
-    input[type="text"] {
-        width: 80%;
-        padding: 12px 15px;
-    }
-    
-    textarea {
-        width: 90%;
-        height: 100px;      /* Reduce altura en desktop */
-    }
-    
-    /* Botones más compactos en desktop */
-    button {
-        width: auto;
-        padding: 12px 30px;
-        display: inline-block;
-        margin: 10px 5px;
-    }
-    
-    /* Ajuste especial para botones de ordenar/copiar */
-    #selectorGeneroContainer + .result button {
-        width: 200px;
-    }
-}
+/* Tabla */
+.tabla{overflow-x:auto}
+#tablaResultados{width:100%;border-collapse:collapse}
+#tablaResultados th,#tablaResultados td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+#tablaResultados th{background:var(--band);font-weight:600}

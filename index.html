@@ -3,77 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
     <title>Formateo de Nombres y Apellidos</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        input, button {
-            margin: 5px 0;
-            padding: 10px;
-            width: 100%;
-        }
-        .result {
-            margin-top: 20px;
-            padding: 10px;
-            background-color: #f4f4f4;
-            border: 1px solid #ccc;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="escolar.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
+    <header>
+        <a class="volver" href="https://wox9000.github.io/herramientas-docentes/">← Herramientas docentes</a>
         <h1>Formateo de Nombres y Apellidos</h1>
+        <p>Pegá el listado, elegí la herramienta y copiá el resultado.</p>
+        <nav class="tabs" role="tablist">
+            <button role="tab" data-tab="mayus" aria-selected="true">Mayúsculas</button>
+            <button role="tab" data-tab="juntar" aria-selected="false">Juntar</button>
+            <button role="tab" data-tab="genero" aria-selected="false">Por género</button>
+        </nav>
+    </header>
 
-        <h2>Convertir a Mayúsculas</h2>
-        <input type="text" id="inputNombreCompleto" placeholder="Apellidos, Nombres">
-        <button onclick="convertirMayusculas()">Convertir</button>
-        <div class="result" id="resultadoMayusculas"></div>
+    <main class="container">
+        <!-- 1. Convertir a Mayúsculas -->
+        <section class="panel" id="panel-mayus" role="tabpanel">
+            <div class="card">
+                <h2>Convertir a Mayúsculas</h2>
+                <p class="hint">Pasa los apellidos a MAYÚSCULAS. Formato: <b>Apellidos, Nombres</b>.</p>
+                <label class="campo">Listado
+                    <input type="text" id="inputNombreCompleto" placeholder="Apellidos, Nombres">
+                </label>
+                <div class="tool acciones"><button class="btn pri" onclick="convertirMayusculas()">Convertir</button></div>
+            </div>
+            <div class="card resultado">
+                <div class="res-cab"><h2>Resultado</h2><button class="btn" onclick="copiarResultado('resultadoMayusculas', this)">📋 Copiar</button></div>
+                <div class="result" id="resultadoMayusculas"></div>
+            </div>
+        </section>
 
-        <h2>Juntar Apellido y Nombre</h2>
-        <textarea 
-            id="inputApellidos" 
-            placeholder="Pegue aquí la columna de APELLIDOS" 
-            class="input-style"
-        ></textarea>
-        <textarea 
-            id="inputNombres" 
-            placeholder="Pegue aquí la columna de NOMBRES"
-            class="input-style"
-        ></textarea>
-        <button onclick="juntarApellidoNombre()">Juntar</button>
-        <div class="result" id="resultadoJuntar"></div>
+        <!-- 2. Juntar Apellido y Nombre -->
+        <section class="panel" id="panel-juntar" role="tabpanel" hidden>
+            <div class="card">
+                <h2>Juntar Apellido y Nombre</h2>
+                <p class="hint">Pegá las dos columnas de la planilla: deben tener la misma cantidad de filas.</p>
+                <div class="form">
+                    <label class="campo">Apellidos
+                        <textarea id="inputApellidos" placeholder="Pegue aquí la columna de APELLIDOS" class="input-style"></textarea>
+                    </label>
+                    <label class="campo">Nombres
+                        <textarea id="inputNombres" placeholder="Pegue aquí la columna de NOMBRES" class="input-style"></textarea>
+                    </label>
+                </div>
+                <div class="tool acciones"><button class="btn pri" onclick="juntarApellidoNombre()">Juntar</button></div>
+            </div>
+            <div class="card resultado">
+                <div class="res-cab"><h2>Resultado</h2><button class="btn" onclick="copiarResultado('resultadoJuntar', this)">📋 Copiar</button></div>
+                <div class="result" id="resultadoJuntar"></div>
+            </div>
+        </section>
 
-        <h2>Ordenar por Género</h2>
-        <textarea 
-            id="inputGeneroNombres" 
-            placeholder="Pegue aquí el listado de nombres/apellidos (Ejemplo: Garcia, Juan)"
-            class="input-style"
-        ></textarea>
-        <button onclick="generarSelectorGenero()">Preparar para ordenar</button>
-        <div id="selectorGeneroContainer"></div>
-        <div class="result">
-        <button onclick="ordenarPorGenero()">Ordenar por Género</button>
-        <button onclick="copiarTabla()" class="btn-copiar">📋 Copiar tabla</button>
-        <table id="tablaResultados">
-            <thead>
-                <tr>
-                    <th>Apellidos</th>
-                    <th>Nombres</th>
-                    <th>Género</th>
-                </tr>
-            </thead>
-            <tbody id="resultadoOrdenar"></tbody>
-        </table>
-    </div>
-
-    </div>
+        <!-- 3. Ordenar por Género -->
+        <section class="panel" id="panel-genero" role="tabpanel" hidden>
+            <div class="card">
+                <h2>Ordenar por Género</h2>
+                <p class="hint">Un alumno/a por línea, formato <b>Apellido, Nombre</b>. Después elegí el género de cada uno.</p>
+                <label class="campo">Listado
+                    <textarea id="inputGeneroNombres" placeholder="Pegue aquí el listado de nombres/apellidos (Ejemplo: Garcia, Juan)" class="input-style"></textarea>
+                </label>
+                <div class="tool acciones"><button class="btn pri" onclick="generarSelectorGenero()">Preparar para ordenar</button></div>
+                <div id="selectorGeneroContainer"></div>
+                <div class="tool acciones"><button class="btn pri" onclick="ordenarPorGenero()">Ordenar por Género</button></div>
+            </div>
+            <div class="card resultado">
+                <div class="res-cab"><h2>Resultado</h2><button onclick="copiarTabla()" class="btn btn-copiar">📋 Copiar</button></div>
+                <div class="result tabla">
+                    <table id="tablaResultados">
+                        <thead>
+                            <tr>
+                                <th>Apellidos</th>
+                                <th>Nombres</th>
+                                <th>Género</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultadoOrdenar"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script src="app.js"></script>
 </body>
